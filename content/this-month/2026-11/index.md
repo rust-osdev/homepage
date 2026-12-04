@@ -193,6 +193,14 @@ all details.
 Thanks to [@AlixANNERAUD](https://github.com/AlixANNERAUD) for their first
 contributions, including the streaming parser!
 
+### [`TheUnkn0wnC0DE/ESP32-OS`](https://github.com/TheUnkn0wnC0DE/ESP32-OS)
+<span class="maintainers">(Section written by [@TheUnkn0wnC0DE](https://github.com/TheUnkn0wnC0DE))</span>
+
+ESP32-OS is a KolibriOS-compatible OS for the ESP32-P4 (RISC-V) written in Rust on top of ESP-IDF. It reimplements the KolibriOS system functions, so original KolibriOS C programs run unchanged after a recompile. Version 1.0.5 was released this month with Ogg Vorbis playback and an app store that downloads Doom and Quake from the latest GitHub release with a SHA-256 check. The NetSurf browser with QuickJS-ng, a PDF viewer and a touch desktop are included; it installs with a web flasher.
+
+The project was developed with Claude Code.
+
+![ESP32-OS desktop](https://raw.githubusercontent.com/TheUnkn0wnC0DE/ESP32-OS/main/docs/press/desktop_start_menu.png)
 
 
 ## Join Us?
