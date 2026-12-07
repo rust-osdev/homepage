@@ -65,16 +65,12 @@ Please follow this template:
 - Rust in the Linux kernel:
   - [NVIDIA Highlights Their Open-Source vGPU Upstreaming Work Built Atop Nova](https://www.phoronix.com/news/NVIDIA-Upstream-vGPU-Nova)
   - [RBRD: RAM-Backed Linux Block Driver Written In Rust For Better Safety But Slower Performance](https://www.phoronix.com/news/RBRD-Rust-Linux-RAM-Driver)
-  - [The First Rust WMI Linux Driver Being Developed Is For Clevo Laptops](https://www.phoronix.com/news/Rust-WMI-Driver-Clevo-Laptops)
   - [Synaptics patent claims stop work on DisplayLink drivers](https://lwn.net/Articles/1102549/)
     - The affected "Vino" driver is a reverse-engineered DisplayLink kernel driver written in Rust.
   - [Removing binder.c](https://lwn.net/Articles/1102982/)
-    - The last LWN article on Kangrejos 2026.
+    - The C implementation of Android's Binder driver has been deleted in favor of the Rust implementation. The article covers what went into the transition.
   - [Rust in the Linux Kernel: Lines of Code, Drivers and Unsafe per Release](https://rust-trends.com/linux-rust/)
 - [Ferrous Systems Brings Safety-Qualified Rust Toolchain to QNX SDP 8.0](https://ferrous-systems.com/blog/ferrous-systems-brings-safety-qualified-rust-toolchain-to-qnx-sdp-8-0/)
-- [Implementing 128-bit atomics in Cranelift](https://trifectatech.org/blog/implementing-128-bit-atomics-in-cranelift/)
-  - Removes a blocker for building the standard library with `rustc_codegen_cranelift`.
-- [The State of Allocators in 2026 - Finally Stabilised!](https://cetra3.github.io/blog/state-of-allocators-2026-finally-stabilised/)
 - [Embedded Software with Rust with David Cabanis](https://rustacean-station.org/episode/david-cabanis/)
   - Podcast episode about bare-metal Rust, `no_std` applications, and the path from reset to `main`.
 - [The Embedded Rustacean](https://www.theembeddedrustacean.com/) published issues [#84](https://www.theembeddedrustacean.com/p/the-embedded-rustacean-issue-84), [#85](https://www.theembeddedrustacean.com/p/the-embedded-rustacean-issue-85), and [#86](https://www.theembeddedrustacean.com/p/the-embedded-rustacean-issue-86)
@@ -92,6 +88,8 @@ In this section, we collect recent updates to `rustc`, `cargo`, and other toolin
 
 - [Announcing Rust 1.100.0](https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/)
   - This release stabilizes the `Allocator` API ([merged in September](https://github.com/rust-lang/rust/pull/156882)), including `Global`, `Box::new_in`, and `Vec::with_capacity_in`. Custom allocators are now usable on stable Rust.
+  - Blog post with use cases: [The State of Allocators in 2026 - Finally Stabilised!](https://cetra3.github.io/blog/state-of-allocators-2026-finally-stabilised/)
+  - For a real-world example, see the [`virtio-spec` change](#virtio-spec-rs) below, which replaces `allocator-api2` with the stable API.
 - [Remove `-Z stack-protector=basic`](https://github.com/rust-lang/rust/pull/165812)
   - Breaking for nightly users. This is a first step towards [stabilizing stack protectors](https://github.com/rust-lang/rust/pull/165704).
 - [Partially stabilize `ptr_alignment_type` as `alignment_type`](https://github.com/rust-lang/rust/pull/153261)
@@ -101,18 +99,22 @@ In this section, we collect recent updates to `rustc`, `cargo`, and other toolin
 - [build-std: introduce `standard_library_support` to the target spec](https://github.com/rust-lang/rust/pull/165419)
   - Target specs gain a field that describes which standard library crates a target supports, as part of the build-std RFC implementation.
 - [Lower UEFI targets through LLVM's *uefi triple](https://github.com/rust-lang/rust/pull/164716)
-  - With LLVM 24 or later, the `x86_64` and `aarch64` UEFI targets use LLVM's own UEFI targets instead of the Windows ones.
+  - With LLVM 24 or later, the `x86_64` and `aarch64` UEFI targets use LLVM's own UEFI targets instead of the Windows ones. Rust still bundles LLVM 23, so this has no effect yet with the default toolchain.
 - [Support `NonNull` pointers as `asm!` input operands](https://github.com/rust-lang/rust/pull/165008)
 - [compiler: Add `{x86_64,aarch64}-unknown-serenity` targets](https://github.com/rust-lang/rust/pull/164483)
   - New tier-3 targets for SerenityOS.
 - [RISC-V: enable relax target feature by default](https://github.com/rust-lang/rust/pull/164378)
   - Linker relaxation is now enabled for all RISC-V targets, resulting in about 1.9% smaller binaries on `riscv32i-unknown-none-elf`.
 - [Fix RISC-V inline ASM `clobber_abi` when extra target features are enabled](https://github.com/rust-lang/rust/pull/163833)
+  - `clobber_abi("C")` previously marked the wrong set of registers as clobbered for the `ilp32e`/`lp64e` ABIs and when extra float features were enabled.
 - [Change all arm-none targets to skip frame pointers in leaf functions.](https://github.com/rust-lang/rust/pull/163828)
+  - Makes code on bare-metal ARM slightly smaller and faster. Backtraces through probe-rs still work.
 - [Apply the Cortex-A53 843419 CC mitigation to aarch64 targets ](https://github.com/rust-lang/rust/pull/164752)
-- [s390x: replace -Ctarget-feature=+backchain with -Cforce-frame-pointers](https://github.com/rust-lang/rust/pull/163315)
-  - The Linux kernel uses backchain frames on s390x.
+  - The Cortex-A53, used for example in the Raspberry Pi 3, has a CPU erratum that can cause wrong memory accesses. The linker workaround is now applied more consistently on aarch64 targets.
+- [Implementing 128-bit atomics in Cranelift](https://trifectatech.org/blog/implementing-128-bit-atomics-in-cranelift/)
+  - Removes a blocker for building the standard library with `rustc_codegen_cranelift`.
 - [Progress Report #44: rustc_codegen_gcc can now bootstrap rustc on Aarch64!](https://blog.antoyo.xyz/rustc_codegen_gcc-progress-report-44)
+  - The GCC backend allows compiling Rust for architectures that LLVM doesn't support.
 
 ## `rust-osdev` Projects
 
