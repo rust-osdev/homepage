@@ -40,7 +40,44 @@ Please follow this template:
   - (optional) Some additional context
 -->
 
-<span class="gray">No content was submitted for this section this month.</span>
+- [nvdriver](https://github.com/nvdriver/nvdriver): A clean-room, `no_std` Rust Linux kernel driver for NVIDIA GPUs
+  - Aims to fully replace NVIDIA's proprietary kernel module, working with NVIDIA's unmodified userspace. <span class="gray">(Developed with AI assistance.)</span>
+  - [Hacker News discussion](https://news.ycombinator.com/item?id=50698903)
+  - Phoronix coverage: [AI Generated, Reverse Engineered NVDRIVER v0.1 Released With Lofty Goals](https://www.phoronix.com/news/NVDRIVER-0.1) and [AI-Developed NVDRIVER v0.2 Brings Improved Installer, Hardware Fixes](https://www.phoronix.com/news/NVDRIVER-0.2)
+- Redox OS:
+  - [Virtualized Redox: from Virtio-FS to Cloud Hypervisor, and beyond](https://www.redox-os.org/news/virtualized-redox/)
+  - [This Month in Redox - October 2026](https://www.redox-os.org/news/this-month-261031/)
+- [Talking Tock 67](https://www.tockos.org/blog/2026/talking-tock-67/)
+  - `tock-registers` 0.11 and 0.12 introduce `register_map`, a full redesign of `register_structs`. It resolves the reference-to-MMIO soundness issue, supports unit-testing drivers, and handles non-pointer-sized addresses such as x86 I/O ports. `register_structs` is deprecated because it is unsound.
+- [L4H](https://github.com/losfair/l4h): seL4-based hypervisor for Linux VMs
+  - A type-1 hypervisor that runs Linux kernels as seL4 usermode threads, without relying on hardware virtualization. Shipped as a single `.efi` image. <span class="gray">(Built with AI coding agents.)</span>
+- DbgOS blog posts by Tim Misiak:
+  - [Making an OS From Scratch - Bootstrapping the dev loop](https://www.timdbg.com/posts/dbgos/)
+  - [An OS with no threads - The Actor Model](https://www.timdbg.com/posts/dbgos-actor-model/)
+  - DbgOS is an experimental OS written from scratch in Rust to try out unusual OS design ideas. <span class="gray">(Developed with AI assistance.)</span>
+- [ruxis](https://github.com/ozkl/ruxis): A Kernel in Rust
+  - A Unix-like kernel for x86_64 and aarch64 that runs unmodified Linux binaries, up to Ubuntu 24.04 with systemd and a GNOME or KDE Plasma desktop. <span class="gray">(Written by an AI coding agent.)</span>
+- [vibeOS](https://github.com/DimitriFourny/vibeOS): From-scratch arm64 OS in Rust with a desktop
+  - Zero dependencies and a 739 KiB kernel. <span class="gray">(Written entirely by LLMs.)</span>
+- EuroRust 2026 talks:
+  - [Inside Cloud Hypervisor: From KVM to a Running VM - Philipp Schuster | EuroRust 2026](https://www.youtube.com/watch?v=LykYE2HaRnI)
+  - [Tales from the Embedded Rust Frontier - Jonathan Pallant | EuroRust 2026](https://www.youtube.com/watch?v=0M72XNQzkRU)
+- Rust in the Linux kernel:
+  - [NVIDIA Highlights Their Open-Source vGPU Upstreaming Work Built Atop Nova](https://www.phoronix.com/news/NVIDIA-Upstream-vGPU-Nova)
+  - [RBRD: RAM-Backed Linux Block Driver Written In Rust For Better Safety But Slower Performance](https://www.phoronix.com/news/RBRD-Rust-Linux-RAM-Driver)
+  - [The First Rust WMI Linux Driver Being Developed Is For Clevo Laptops](https://www.phoronix.com/news/Rust-WMI-Driver-Clevo-Laptops)
+  - [Synaptics patent claims stop work on DisplayLink drivers](https://lwn.net/Articles/1102549/)
+    - The affected "Vino" driver is a reverse-engineered DisplayLink kernel driver written in Rust.
+  - [Removing binder.c](https://lwn.net/Articles/1102982/)
+    - The last LWN article on Kangrejos 2026.
+  - [Rust in the Linux Kernel: Lines of Code, Drivers and Unsafe per Release](https://rust-trends.com/linux-rust/)
+- [Ferrous Systems Brings Safety-Qualified Rust Toolchain to QNX SDP 8.0](https://ferrous-systems.com/blog/ferrous-systems-brings-safety-qualified-rust-toolchain-to-qnx-sdp-8-0/)
+- [Implementing 128-bit atomics in Cranelift](https://trifectatech.org/blog/implementing-128-bit-atomics-in-cranelift/)
+  - Removes a blocker for building the standard library with `rustc_codegen_cranelift`.
+- [The State of Allocators in 2026 - Finally Stabilised!](https://cetra3.github.io/blog/state-of-allocators-2026-finally-stabilised/)
+- [Embedded Software with Rust with David Cabanis](https://rustacean-station.org/episode/david-cabanis/)
+  - Podcast episode about bare-metal Rust, `no_std` applications, and the path from reset to `main`.
+- [The Embedded Rustacean](https://www.theembeddedrustacean.com/) published issues [#84](https://www.theembeddedrustacean.com/p/the-embedded-rustacean-issue-84), [#85](https://www.theembeddedrustacean.com/p/the-embedded-rustacean-issue-85), and [#86](https://www.theembeddedrustacean.com/p/the-embedded-rustacean-issue-86)
 
 ## Infrastructure and Tooling
 
@@ -53,7 +90,29 @@ In this section, we collect recent updates to `rustc`, `cargo`, and other toolin
   - (optional) Some additional context
 -->
 
-<span class="gray">No content was submitted for this section this month.</span>
+- [Announcing Rust 1.100.0](https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/)
+  - This release stabilizes the `Allocator` API ([merged in September](https://github.com/rust-lang/rust/pull/156882)), including `Global`, `Box::new_in`, and `Vec::with_capacity_in`. Custom allocators are now usable on stable Rust.
+- [Remove `-Z stack-protector=basic`](https://github.com/rust-lang/rust/pull/165812)
+  - Breaking for nightly users. This is a first step towards [stabilizing stack protectors](https://github.com/rust-lang/rust/pull/165704).
+- [Partially stabilize `ptr_alignment_type` as `alignment_type`](https://github.com/rust-lang/rust/pull/153261)
+  - Stabilizes `core::mem::Alignment`, a type for power-of-two alignment values.
+- [Add new target: `i686-unknown-none`](https://github.com/rust-lang/rust/pull/160291)
+  - A new tier-3 target for bare-metal 32-bit x86, alongside the existing `x86_64-unknown-none`.
+- [build-std: introduce `standard_library_support` to the target spec](https://github.com/rust-lang/rust/pull/165419)
+  - Target specs gain a field that describes which standard library crates a target supports, as part of the build-std RFC implementation.
+- [Lower UEFI targets through LLVM's *uefi triple](https://github.com/rust-lang/rust/pull/164716)
+  - With LLVM 24 or later, the `x86_64` and `aarch64` UEFI targets use LLVM's own UEFI targets instead of the Windows ones.
+- [Support `NonNull` pointers as `asm!` input operands](https://github.com/rust-lang/rust/pull/165008)
+- [compiler: Add `{x86_64,aarch64}-unknown-serenity` targets](https://github.com/rust-lang/rust/pull/164483)
+  - New tier-3 targets for SerenityOS.
+- [RISC-V: enable relax target feature by default](https://github.com/rust-lang/rust/pull/164378)
+  - Linker relaxation is now enabled for all RISC-V targets, resulting in about 1.9% smaller binaries on `riscv32i-unknown-none-elf`.
+- [Fix RISC-V inline ASM `clobber_abi` when extra target features are enabled](https://github.com/rust-lang/rust/pull/163833)
+- [Change all arm-none targets to skip frame pointers in leaf functions.](https://github.com/rust-lang/rust/pull/163828)
+- [Apply the Cortex-A53 843419 CC mitigation to aarch64 targets ](https://github.com/rust-lang/rust/pull/164752)
+- [s390x: replace -Ctarget-feature=+backchain with -Cforce-frame-pointers](https://github.com/rust-lang/rust/pull/163315)
+  - The Linux kernel uses backchain frames on s390x.
+- [Progress Report #44: rustc_codegen_gcc can now bootstrap rustc on Aarch64!](https://blog.antoyo.xyz/rustc_codegen_gcc-progress-report-44)
 
 ## `rust-osdev` Projects
 
