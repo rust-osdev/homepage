@@ -76,7 +76,7 @@ In this section, we give an overview of notable changes to the projects hosted u
 
 The `acpi` repository contains crates for parsing the ACPI tables – data structures that the firmware of modern computers uses to relay information about the hardware to the OS.
 
-We merged the following changes this month:
+This month, we published [`v7.0.0-pre2`](https://crates.io/crates/acpi/7.0.0-pre2), a second pre-release of the upcoming `v7.0.0`. We merged the following changes:
 
 - [Add types for parsing DMAR](https://github.com/rust-osdev/acpi/pull/370)
 - [Add simple docs for DMAR table.](https://github.com/rust-osdev/acpi/pull/374)
@@ -112,9 +112,32 @@ and performant abstractions for UEFI functionality.
 
 We merged the following changes this month:
 
-- [Add EdidOverride protocol](https://github.com/rust-osdev/uefi-rs/pull/2116)
-- [uefi: add CString16::pop](https://github.com/rust-osdev/uefi-rs/pull/2122)
-- [uefi: preserve the leading separator in Path::parent](https://github.com/rust-osdev/uefi-rs/pull/2118)
+- [release: uefi-raw-0.18.0, uefi-0.42.0](https://github.com/rust-osdev/uefi-rs/pull/2160)
+- New protocols and APIs:
+  - [Add EdidOverride protocol](https://github.com/rust-osdev/uefi-rs/pull/2116)
+  - [uefi-raw: add Tcp6Protocol definition](https://github.com/rust-osdev/uefi-rs/pull/2131)
+  - [uefi-raw: add PciIoProtocol definition](https://github.com/rust-osdev/uefi-rs/pull/2133)
+  - [uefi-raw: add SMBIOS, Security, and StatusCode PI protocols](https://github.com/rust-osdev/uefi-rs/pull/2134)
+  - [uefi-raw: add event group and configuration table GUIDs](https://github.com/rust-osdev/uefi-rs/pull/2132)
+  - [uefi-raw: move PartitionInfo types from uefi](https://github.com/rust-osdev/uefi-rs/pull/2130)
+  - [uefi: add boot::{un,}install_multiple_protocol_interfaces](https://github.com/rust-osdev/uefi-rs/pull/2142)
+  - [uefi: SNP: make SimpleNetwork safer and easier to use](https://github.com/rust-osdev/uefi-rs/pull/2151)
+  - [uefi: add CString16::pop](https://github.com/rust-osdev/uefi-rs/pull/2122)
+  - [uefi: add jiff10 feature for the 1.0.0 release](https://github.com/rust-osdev/uefi-rs/pull/2137)
+  - [uefi: panic_handler: report panics via the logger if one is set up](https://github.com/rust-osdev/uefi-rs/pull/2150)
+- Fixes:
+  - [uefi: fix out-of-bounds read when copying a device path node](https://github.com/rust-osdev/uefi-rs/pull/2155)
+  - [uefi-raw: fixes from the UEFI 2.11 audit](https://github.com/rust-osdev/uefi-rs/pull/2138)
+  - [uefi-raw, uefi: ResetSystem may return after ExitBootServices()](https://github.com/rust-osdev/uefi-rs/pull/2156)
+  - [Fix time zone sign, SNP pointer types, and smaller issues](https://github.com/rust-osdev/uefi-rs/pull/2136)
+  - [uefi: mem: bump memory map slack from 8 to 32 entries](https://github.com/rust-osdev/uefi-rs/pull/2143)
+  - [uefi: preserve the leading separator in Path::parent](https://github.com/rust-osdev/uefi-rs/pull/2118)
+  - [uefi: make fs::Path repr(transparent)](https://github.com/rust-osdev/uefi-rs/pull/2157)
+- Documentation:
+  - [book: Add debugging how-to](https://github.com/rust-osdev/uefi-rs/pull/2152)
+  - [uefi: document GOP framebuffer use after ExitBootServices](https://github.com/rust-osdev/uefi-rs/pull/2159)
+  - [uefi: complete safety docs and replace remaining generic safety comments](https://github.com/rust-osdev/uefi-rs/pull/2154)
+  - [treewide: replace placeholder safety comments with real justifications](https://github.com/rust-osdev/uefi-rs/pull/2149)
 - [Bump MSRV to 1.95 and drop dep on cfg_if](https://github.com/rust-osdev/uefi-rs/pull/2125)
 
 <!-- Chore PRs: -->
@@ -125,21 +148,13 @@ We merged the following changes this month:
 <!-- - [chore(deps): update crate-ci/typos action to v1.52.0](https://github.com/rust-osdev/uefi-rs/pull/2117) -->
 <!-- - [chore(deps): update crate-ci/typos action to v1.52.2](https://github.com/rust-osdev/uefi-rs/pull/2120) -->
 <!-- - [chore(deps): update rust crate clap to v4.6.10](https://github.com/rust-osdev/uefi-rs/pull/2123) -->
+<!-- - [uefi-test-runner: make the SNP test independent of other network tests](https://github.com/rust-osdev/uefi-rs/pull/2146) -->
+<!-- - [xtask, ci: update OVMF to edk2-stable202611 and QEMU, re-enable aarch64 HTTPS test](https://github.com/rust-osdev/uefi-rs/pull/2147) -->
+<!-- - [doc: add AGENTS.md](https://github.com/rust-osdev/uefi-rs/pull/2153) -->
+<!-- - [chore(deps): update crate-ci/typos action to v1.53.0](https://github.com/rust-osdev/uefi-rs/pull/2163) -->
+<!-- - [fix(deps): update rust crate mbrman to 0.7.0](https://github.com/rust-osdev/uefi-rs/pull/2164) -->
 
-Thanks to [@the-shank](https://github.com/the-shank), [@RavuAlHemio](https://github.com/RavuAlHemio), and [@bfjelds](https://github.com/bfjelds) for their contributions!
-
-### [`spinning_top`](https://github.com/rust-osdev/spinning_top)
-<span class="maintainers">Maintained by [@phil-opp](https://github.com/phil-opp) and [@mkroening](https://github.com/mkroening)</span>
-
-The `spinning_top` crate provides a simple spinlock implementation based on the abstractions of the [`lock_api`](https://docs.rs/lock_api/0.4.1/lock_api/) crate.
-
-We merged the following changes this month:
-
-- [Release v0.4.0](https://github.com/rust-osdev/spinning_top/pull/44)
-- [Remove the `owning_ref` feature](https://github.com/rust-osdev/spinning_top/pull/41)
-  - `owning_ref` is unmaintained and has unfixed soundness issues. Users who still need it can enable `lock_api/owning_ref` directly.
-- [Declare MSRV 1.95 and test it in CI](https://github.com/rust-osdev/spinning_top/pull/38)
-- [Test concurrent lock operations under Miri](https://github.com/rust-osdev/spinning_top/pull/43)
+Thanks to [@dholmesm](https://github.com/dholmesm), [@the-shank](https://github.com/the-shank), [@RavuAlHemio](https://github.com/RavuAlHemio), and [@bfjelds](https://github.com/bfjelds) for their contributions!
 
 ### [`virtio-spec-rs`](https://github.com/rust-osdev/virtio-spec-rs)
 <span class="maintainers">Maintained by [@mkroening](https://github.com/mkroening)</span>
@@ -150,6 +165,27 @@ This project aims to be unopinionated regarding actual VIRTIO drivers that are i
 We merged the following changes this month:
 
 - [feat: Replace allocator-api2 with stable allocator API](https://github.com/rust-osdev/virtio-spec-rs/pull/47)
+  - The `nightly` Cargo feature has been removed.
+- [chore: Release version 0.5.0](https://github.com/rust-osdev/virtio-spec-rs/pull/48)
+
+### [`ovmf-prebuilt`](https://github.com/rust-osdev/ovmf-prebuilt)
+<span class="maintainers">Maintained by [@nicholasbishop](https://github.com/nicholasbishop) and [@phil-opp](https://github.com/phil-opp)</span>
+
+The `ovmf-prebuilt` project provides pre-built [edk2](https://github.com/tianocore/edk2) releases to make it easier to set up OVMF. We merged the following changes this month:
+
+- [xtask: Pin SWIG below 4.5 for the pylibfdt build](https://github.com/rust-osdev/ovmf-prebuilt/pull/372)
+- [release: 0.2.10 with edk2-stable202608-r1 and edk2-stable202611-r1](https://github.com/rust-osdev/ovmf-prebuilt/pull/374)
+
+<!-- - [chore(deps): lock file maintenance](https://github.com/rust-osdev/ovmf-prebuilt/pull/359) -->
+<!-- - [chore(deps): lock file maintenance](https://github.com/rust-osdev/ovmf-prebuilt/pull/360) -->
+<!-- - [chore(deps): lock file maintenance](https://github.com/rust-osdev/ovmf-prebuilt/pull/363) -->
+<!-- - [chore(deps): lock file maintenance](https://github.com/rust-osdev/ovmf-prebuilt/pull/364) -->
+<!-- - [chore(deps): lock file maintenance](https://github.com/rust-osdev/ovmf-prebuilt/pull/366) -->
+<!-- - [chore(deps): lock file maintenance](https://github.com/rust-osdev/ovmf-prebuilt/pull/368) -->
+<!-- - [chore(deps): lock file maintenance](https://github.com/rust-osdev/ovmf-prebuilt/pull/369) -->
+<!-- - [chore(deps): lock file maintenance](https://github.com/rust-osdev/ovmf-prebuilt/pull/370) -->
+<!-- - [chore(deps): lock file maintenance](https://github.com/rust-osdev/ovmf-prebuilt/pull/371) -->
+<!-- - [chore(deps): update actions/checkout action to v7](https://github.com/rust-osdev/ovmf-prebuilt/pull/319) -->
 
 ## Other Projects
 
