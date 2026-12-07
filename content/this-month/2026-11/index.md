@@ -138,6 +138,7 @@ The `acpi` repository contains crates for parsing the ACPI tables – data struc
 This month, we published [`v7.0.0-pre2`](https://crates.io/crates/acpi/7.0.0-pre2), a second pre-release of the upcoming `v7.0.0`. We merged the following changes:
 
 - [Add types for parsing DMAR](https://github.com/rust-osdev/acpi/pull/370)
+  - The DMAR table describes Intel's VT-d IOMMU hardware.
 - [Add simple docs for DMAR table.](https://github.com/rust-osdev/acpi/pull/374)
 - [Fix SRAT entry layout and SLIT distance lookup](https://github.com/rust-osdev/acpi/pull/381)
 - [Rework GAS accesses to fixed register blocks](https://github.com/rust-osdev/acpi/pull/373)
@@ -154,10 +155,12 @@ Thanks to [@ogoffart](https://github.com/ogoffart), [@martin-hughes](https://git
 
 The `x86_64` crate provides various abstractions for `x86_64` systems, including wrappers for CPU instructions, access to processor-specific registers, and abstraction types for architecture-specific structures such as page tables and descriptor tables.
 
-We merged the following changes this month:
+We merged the following changes this month, which are not released yet:
 
 - [Add Flexible Return and Event Delivery support](https://github.com/rust-osdev/x86_64/pull/630)
+  - FRED replaces IDT-based interrupt and exception delivery and the `iret` instruction on recent Intel CPUs.
 - [Make ranges jump address space gaps](https://github.com/rust-osdev/x86_64/pull/622)
+  - Page ranges now skip the gap between the lower and higher half of the address space instead of panicking.
 - [Don't mark the `popfq` in `rflags::write_raw` as `preserves_flags`](https://github.com/rust-osdev/x86_64/pull/628)
 - [Use `set_bit_to` alias from bit_field 0.10.4 to avoid name collision warning](https://github.com/rust-osdev/x86_64/pull/632)
 
@@ -169,35 +172,35 @@ Thanks to [@llp42](https://github.com/llp42) and [@Amir1453](https://github.com/
 `uefi` makes it easy to develop Rust software that leverages safe, convenient,
 and performant abstractions for UEFI functionality.
 
-We merged the following changes this month:
+This month, we released `uefi` v0.42.0 and `uefi-raw` v0.18.0 with the following changes:
 
 - [release: uefi-raw-0.18.0, uefi-0.42.0](https://github.com/rust-osdev/uefi-rs/pull/2160)
+- [Bump MSRV to 1.95 and drop dep on cfg_if](https://github.com/rust-osdev/uefi-rs/pull/2125)
 - New protocols and APIs:
+  - [SNP: make SimpleNetwork safer and easier to use](https://github.com/rust-osdev/uefi-rs/pull/2151)
+  - [add boot::{un,}install_multiple_protocol_interfaces](https://github.com/rust-osdev/uefi-rs/pull/2142)
+  - [panic_handler: report panics via the logger if one is set up](https://github.com/rust-osdev/uefi-rs/pull/2150)
   - [Add EdidOverride protocol](https://github.com/rust-osdev/uefi-rs/pull/2116)
-  - [uefi-raw: add Tcp6Protocol definition](https://github.com/rust-osdev/uefi-rs/pull/2131)
-  - [uefi-raw: add PciIoProtocol definition](https://github.com/rust-osdev/uefi-rs/pull/2133)
-  - [uefi-raw: add SMBIOS, Security, and StatusCode PI protocols](https://github.com/rust-osdev/uefi-rs/pull/2134)
-  - [uefi-raw: add event group and configuration table GUIDs](https://github.com/rust-osdev/uefi-rs/pull/2132)
-  - [uefi-raw: move PartitionInfo types from uefi](https://github.com/rust-osdev/uefi-rs/pull/2130)
-  - [uefi: add boot::{un,}install_multiple_protocol_interfaces](https://github.com/rust-osdev/uefi-rs/pull/2142)
-  - [uefi: SNP: make SimpleNetwork safer and easier to use](https://github.com/rust-osdev/uefi-rs/pull/2151)
-  - [uefi: add CString16::pop](https://github.com/rust-osdev/uefi-rs/pull/2122)
-  - [uefi: add jiff10 feature for the 1.0.0 release](https://github.com/rust-osdev/uefi-rs/pull/2137)
-  - [uefi: panic_handler: report panics via the logger if one is set up](https://github.com/rust-osdev/uefi-rs/pull/2150)
+  - [add PciIoProtocol definition](https://github.com/rust-osdev/uefi-rs/pull/2133)
+  - [add Tcp6Protocol definition](https://github.com/rust-osdev/uefi-rs/pull/2131)
+  - [add SMBIOS, Security, and StatusCode PI protocols](https://github.com/rust-osdev/uefi-rs/pull/2134)
+  - [add event group and configuration table GUIDs](https://github.com/rust-osdev/uefi-rs/pull/2132)
+  - [move PartitionInfo types from uefi](https://github.com/rust-osdev/uefi-rs/pull/2130)
+  - [add CString16::pop](https://github.com/rust-osdev/uefi-rs/pull/2122)
+  - [add jiff10 feature for the 1.0.0 release](https://github.com/rust-osdev/uefi-rs/pull/2137)
 - Fixes:
-  - [uefi: fix out-of-bounds read when copying a device path node](https://github.com/rust-osdev/uefi-rs/pull/2155)
-  - [uefi-raw: fixes from the UEFI 2.11 audit](https://github.com/rust-osdev/uefi-rs/pull/2138)
-  - [uefi-raw, uefi: ResetSystem may return after ExitBootServices()](https://github.com/rust-osdev/uefi-rs/pull/2156)
+  - [fix out-of-bounds read when copying a device path node](https://github.com/rust-osdev/uefi-rs/pull/2155)
+  - [ResetSystem may return after ExitBootServices()](https://github.com/rust-osdev/uefi-rs/pull/2156)
+  - [fixes from the UEFI 2.11 audit](https://github.com/rust-osdev/uefi-rs/pull/2138)
+  - [mem: bump memory map slack from 8 to 32 entries](https://github.com/rust-osdev/uefi-rs/pull/2143)
   - [Fix time zone sign, SNP pointer types, and smaller issues](https://github.com/rust-osdev/uefi-rs/pull/2136)
-  - [uefi: mem: bump memory map slack from 8 to 32 entries](https://github.com/rust-osdev/uefi-rs/pull/2143)
-  - [uefi: preserve the leading separator in Path::parent](https://github.com/rust-osdev/uefi-rs/pull/2118)
-  - [uefi: make fs::Path repr(transparent)](https://github.com/rust-osdev/uefi-rs/pull/2157)
+  - [preserve the leading separator in Path::parent](https://github.com/rust-osdev/uefi-rs/pull/2118)
+  - [make fs::Path repr(transparent)](https://github.com/rust-osdev/uefi-rs/pull/2157)
 - Documentation:
   - [book: Add debugging how-to](https://github.com/rust-osdev/uefi-rs/pull/2152)
-  - [uefi: document GOP framebuffer use after ExitBootServices](https://github.com/rust-osdev/uefi-rs/pull/2159)
-  - [uefi: complete safety docs and replace remaining generic safety comments](https://github.com/rust-osdev/uefi-rs/pull/2154)
+  - [document GOP framebuffer use after ExitBootServices](https://github.com/rust-osdev/uefi-rs/pull/2159)
+  - [complete safety docs and replace remaining generic safety comments](https://github.com/rust-osdev/uefi-rs/pull/2154)
   - [treewide: replace placeholder safety comments with real justifications](https://github.com/rust-osdev/uefi-rs/pull/2149)
-- [Bump MSRV to 1.95 and drop dep on cfg_if](https://github.com/rust-osdev/uefi-rs/pull/2125)
 
 <!-- Chore PRs: -->
 <!-- - [Temporarily disable clippy::absolute_paths](https://github.com/rust-osdev/uefi-rs/pull/2119) -->
@@ -232,9 +235,9 @@ We merged the following changes this month:
 
 The `ovmf-prebuilt` project provides pre-built [edk2](https://github.com/tianocore/edk2) releases to make it easier to set up OVMF. We merged the following changes this month:
 
-- [xtask: Pin SWIG below 4.5 for the pylibfdt build](https://github.com/rust-osdev/ovmf-prebuilt/pull/372)
 - [release: 0.2.10 with edk2-stable202608-r1 and edk2-stable202611-r1](https://github.com/rust-osdev/ovmf-prebuilt/pull/374)
 
+<!-- - [xtask: Pin SWIG below 4.5 for the pylibfdt build](https://github.com/rust-osdev/ovmf-prebuilt/pull/372) -->
 <!-- - [chore(deps): lock file maintenance](https://github.com/rust-osdev/ovmf-prebuilt/pull/359) -->
 <!-- - [chore(deps): lock file maintenance](https://github.com/rust-osdev/ovmf-prebuilt/pull/360) -->
 <!-- - [chore(deps): lock file maintenance](https://github.com/rust-osdev/ovmf-prebuilt/pull/363) -->
