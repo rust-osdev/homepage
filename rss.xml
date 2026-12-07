@@ -12,8 +12,374 @@
         <atom:link href="https://rust-osdev.com/rss.xml" rel="self" type="application/rss+xml"/>
 
     
-        <lastBuildDate>Thu, 05 Nov 2026 00:00:00 +0000</lastBuildDate>
+        <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
     
+        <item>
+            <title>This Month in Rust OSDev: November 2026</title>
+            <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+            <link>https://rust-osdev.com/this-month/2026-11/</link>
+            <guid isPermaLink="true">https://rust-osdev.com/this-month/2026-11/</guid>
+            <description xml:base="https://rust-osdev.com/this-month/2026-11/">
+            <![CDATA[&lt;p&gt;Welcome to a new issue of &lt;em&gt;&quot;This Month in Rust OSDev&quot;&lt;&#x2F;em&gt;. In these posts, we give a regular overview of notable changes in the Rust operating system development ecosystem.&lt;&#x2F;p&gt;]]>
+            </description>
+            <content:encoded>
+				
+				
+                <![CDATA[<p>Welcome to a new issue of <em>"This Month in Rust OSDev"</em>. In these posts, we give a regular overview of notable changes in the Rust operating system development ecosystem.</p>
+<span id="continue-reading"></span>
+<p>This series is openly developed <a rel="external" href="https://github.com/rust-osdev/homepage/">on GitHub</a>. Feel free to open pull requests there with content you would like to see in the next issue. If you find some issues on this page, please report them by <a rel="external" href="https://github.com/rust-osdev/homepage/issues/new">creating an issue</a> or using our <a href="https://rust-osdev.com/this-month/2026-11/#comment-form"><em>comment form</em></a> at the bottom of this page.</p>
+<p>Please submit interesting posts and projects for the next issue by commenting on the <a rel="external" href="https://github.com/rust-osdev/homepage/pulls">draft pull request</a> or via a PR <a rel="external" href="https://github.com/rust-osdev/homepage/">on GitHub</a>.</p>
+<span class="gray">
+Disclaimer: Automated scripts and AI assistance were used for collecting and categorizing links.
+Everything was proofread and checked manually, with many manual tweaks.
+</span>
+<!--
+    This is a draft for the upcoming "This Month in Rust OSDev (November 2026)" post.
+    Feel free to create pull requests against the `next` branch to add your
+    content here.
+    Please take a look at the past posts on https://rust-osdev.com/ to see the
+    general structure of these posts.
+-->
+<h2 id="announcements-news-and-blog-posts">Announcements, News, and Blog Posts</h2>
+<p>Here we collect news, blog posts, etc. related to OS development in Rust.</p>
+<!--
+Please follow this template:
+
+- [Title](https://example.com)
+  - (optional) Some additional context
+-->
+<ul>
+<li><a rel="external" href="https://github.com/nvdriver/nvdriver">nvdriver</a>: A clean-room, <code>no_std</code> Rust Linux kernel driver for NVIDIA GPUs
+<ul>
+<li>Aims to fully replace NVIDIA's proprietary kernel module, working with NVIDIA's unmodified userspace. <span class="gray">(Developed with AI assistance.)</span></li>
+<li><a rel="external" href="https://news.ycombinator.com/item?id=50698903">Hacker News discussion</a></li>
+<li>Phoronix coverage: <a rel="external" href="https://www.phoronix.com/news/NVDRIVER-0.1">AI Generated, Reverse Engineered NVDRIVER v0.1 Released With Lofty Goals</a> and <a rel="external" href="https://www.phoronix.com/news/NVDRIVER-0.2">AI-Developed NVDRIVER v0.2 Brings Improved Installer, Hardware Fixes</a></li>
+</ul>
+</li>
+<li>Redox OS:
+<ul>
+<li><a rel="external" href="https://www.redox-os.org/news/virtualized-redox/">Virtualized Redox: from Virtio-FS to Cloud Hypervisor, and beyond</a></li>
+<li><a rel="external" href="https://www.redox-os.org/news/this-month-261031/">This Month in Redox - October 2026</a></li>
+</ul>
+</li>
+<li><a rel="external" href="https://www.tockos.org/blog/2026/talking-tock-67/">Talking Tock 67</a>
+<ul>
+<li><code>tock-registers</code> 0.11 and 0.12 introduce <code>register_map</code>, a full redesign of <code>register_structs</code>. It resolves the reference-to-MMIO soundness issue, supports unit-testing drivers, and handles non-pointer-sized addresses such as x86 I/O ports. <code>register_structs</code> is deprecated because it is unsound.</li>
+</ul>
+</li>
+<li><a rel="external" href="https://github.com/losfair/l4h">L4H</a>: seL4-based hypervisor for Linux VMs
+<ul>
+<li>A type-1 hypervisor that runs Linux kernels as seL4 usermode threads, without relying on hardware virtualization. Shipped as a single <code>.efi</code> image. <span class="gray">(Built with AI coding agents.)</span></li>
+</ul>
+</li>
+<li>DbgOS blog posts by Tim Misiak:
+<ul>
+<li><a rel="external" href="https://www.timdbg.com/posts/dbgos/">Making an OS From Scratch - Bootstrapping the dev loop</a></li>
+<li><a rel="external" href="https://www.timdbg.com/posts/dbgos-actor-model/">An OS with no threads - The Actor Model</a></li>
+<li>DbgOS is an experimental OS written from scratch in Rust to try out unusual OS design ideas. <span class="gray">(Developed with AI assistance.)</span></li>
+</ul>
+</li>
+<li><a rel="external" href="https://github.com/ozkl/ruxis">ruxis</a>: A Kernel in Rust
+<ul>
+<li>A Unix-like kernel for x86_64 and aarch64 that runs unmodified Linux binaries, up to Ubuntu 24.04 with systemd and a GNOME or KDE Plasma desktop. <span class="gray">(Written by an AI coding agent.)</span></li>
+</ul>
+</li>
+<li><a rel="external" href="https://github.com/DimitriFourny/vibeOS">vibeOS</a>: From-scratch arm64 OS in Rust with a desktop
+<ul>
+<li>Zero dependencies and a 739 KiB kernel. <span class="gray">(Written entirely by LLMs.)</span></li>
+</ul>
+</li>
+<li>EuroRust 2026 talks:
+<ul>
+<li><a rel="external" href="https://www.youtube.com/watch?v=LykYE2HaRnI">Inside Cloud Hypervisor: From KVM to a Running VM - Philipp Schuster | EuroRust 2026</a></li>
+<li><a rel="external" href="https://www.youtube.com/watch?v=0M72XNQzkRU">Tales from the Embedded Rust Frontier - Jonathan Pallant | EuroRust 2026</a></li>
+</ul>
+</li>
+<li>Rust in the Linux kernel:
+<ul>
+<li><a rel="external" href="https://www.phoronix.com/news/NVIDIA-Upstream-vGPU-Nova">NVIDIA Highlights Their Open-Source vGPU Upstreaming Work Built Atop Nova</a></li>
+<li><a rel="external" href="https://www.phoronix.com/news/RBRD-Rust-Linux-RAM-Driver">RBRD: RAM-Backed Linux Block Driver Written In Rust For Better Safety But Slower Performance</a></li>
+<li><a rel="external" href="https://lwn.net/Articles/1102549/">Synaptics patent claims stop work on DisplayLink drivers</a>
+<ul>
+<li>The affected "Vino" driver is a reverse-engineered DisplayLink kernel driver written in Rust.</li>
+</ul>
+</li>
+<li><a rel="external" href="https://lwn.net/Articles/1102982/">Removing binder.c</a>
+<ul>
+<li>The C implementation of Android's Binder driver has been deleted in favor of the Rust implementation. The article covers what went into the transition.</li>
+</ul>
+</li>
+<li><a rel="external" href="https://rust-trends.com/linux-rust/">Rust in the Linux Kernel: Lines of Code, Drivers and Unsafe per Release</a></li>
+</ul>
+</li>
+<li><a rel="external" href="https://ferrous-systems.com/blog/ferrous-systems-brings-safety-qualified-rust-toolchain-to-qnx-sdp-8-0/">Ferrous Systems Brings Safety-Qualified Rust Toolchain to QNX SDP 8.0</a></li>
+<li><a rel="external" href="https://rustacean-station.org/episode/david-cabanis/">Embedded Software with Rust with David Cabanis</a>
+<ul>
+<li>Podcast episode about bare-metal Rust, <code>no_std</code> applications, and the path from reset to <code>main</code>.</li>
+</ul>
+</li>
+<li><a rel="external" href="https://www.theembeddedrustacean.com/">The Embedded Rustacean</a> published issues <a rel="external" href="https://www.theembeddedrustacean.com/p/the-embedded-rustacean-issue-84">#84</a>, <a rel="external" href="https://www.theembeddedrustacean.com/p/the-embedded-rustacean-issue-85">#85</a>, and <a rel="external" href="https://www.theembeddedrustacean.com/p/the-embedded-rustacean-issue-86">#86</a></li>
+</ul>
+<h2 id="infrastructure-and-tooling">Infrastructure and Tooling</h2>
+<p>In this section, we collect recent updates to <code>rustc</code>, <code>cargo</code>, and other tooling that are relevant to Rust OS development.</p>
+<!--
+    Please use the following template:
+
+- [Title](https://example.com)
+  - (optional) Some additional context
+-->
+<ul>
+<li><a rel="external" href="https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/">Announcing Rust 1.100.0</a>
+<ul>
+<li>This release stabilizes the <code>Allocator</code> API (<a rel="external" href="https://github.com/rust-lang/rust/pull/156882">merged in September</a>), including <code>Global</code>, <code>Box::new_in</code>, and <code>Vec::with_capacity_in</code>. Custom allocators are now usable on stable Rust.</li>
+<li>Blog post with use cases: <a rel="external" href="https://cetra3.github.io/blog/state-of-allocators-2026-finally-stabilised/">The State of Allocators in 2026 - Finally Stabilised!</a></li>
+<li>For a real-world example, see the <a href="https://rust-osdev.com/this-month/2026-11/#virtio-spec-rs"><code>virtio-spec</code> change</a> below, which replaces <code>allocator-api2</code> with the stable API.</li>
+</ul>
+</li>
+<li><a rel="external" href="https://github.com/rust-lang/rust/pull/165812">Remove <code>-Z stack-protector=basic</code></a>
+<ul>
+<li>Breaking for nightly users. This is a first step towards <a rel="external" href="https://github.com/rust-lang/rust/pull/165704">stabilizing stack protectors</a>.</li>
+</ul>
+</li>
+<li><a rel="external" href="https://github.com/rust-lang/rust/pull/153261">Partially stabilize <code>ptr_alignment_type</code> as <code>alignment_type</code></a>
+<ul>
+<li>Stabilizes <code>core::mem::Alignment</code>, a type for power-of-two alignment values.</li>
+</ul>
+</li>
+<li><a rel="external" href="https://github.com/rust-lang/rust/pull/160291">Add new target: <code>i686-unknown-none</code></a>
+<ul>
+<li>A new tier-3 target for bare-metal 32-bit x86, alongside the existing <code>x86_64-unknown-none</code>.</li>
+</ul>
+</li>
+<li><a rel="external" href="https://github.com/rust-lang/rust/pull/165419">build-std: introduce <code>standard_library_support</code> to the target spec</a>
+<ul>
+<li>Target specs gain a field that describes which standard library crates a target supports, as part of the build-std RFC implementation.</li>
+</ul>
+</li>
+<li><a rel="external" href="https://github.com/rust-lang/rust/pull/164716">Lower UEFI targets through LLVM's *uefi triple</a>
+<ul>
+<li>With LLVM 24 or later, the <code>x86_64</code> and <code>aarch64</code> UEFI targets use LLVM's own UEFI targets instead of the Windows ones. Rust still bundles LLVM 23, so this has no effect yet with the default toolchain.</li>
+</ul>
+</li>
+<li><a rel="external" href="https://github.com/rust-lang/rust/pull/165008">Support <code>NonNull</code> pointers as <code>asm!</code> input operands</a></li>
+<li><a rel="external" href="https://github.com/rust-lang/rust/pull/164483">compiler: Add <code>{x86_64,aarch64}-unknown-serenity</code> targets</a>
+<ul>
+<li>New tier-3 targets for SerenityOS.</li>
+</ul>
+</li>
+<li><a rel="external" href="https://github.com/rust-lang/rust/pull/164378">RISC-V: enable relax target feature by default</a>
+<ul>
+<li>Linker relaxation is now enabled for all RISC-V targets, resulting in about 1.9% smaller binaries on <code>riscv32i-unknown-none-elf</code>.</li>
+</ul>
+</li>
+<li><a rel="external" href="https://github.com/rust-lang/rust/pull/163833">Fix RISC-V inline ASM <code>clobber_abi</code> when extra target features are enabled</a>
+<ul>
+<li><code>clobber_abi("C")</code> previously marked the wrong set of registers as clobbered for the <code>ilp32e</code>/<code>lp64e</code> ABIs and when extra float features were enabled.</li>
+</ul>
+</li>
+<li><a rel="external" href="https://github.com/rust-lang/rust/pull/163828">Change all arm-none targets to skip frame pointers in leaf functions.</a>
+<ul>
+<li>Makes code on bare-metal ARM slightly smaller and faster. Backtraces through probe-rs still work.</li>
+</ul>
+</li>
+<li><a rel="external" href="https://github.com/rust-lang/rust/pull/164752">Apply the Cortex-A53 843419 CC mitigation to aarch64 targets </a>
+<ul>
+<li>The Cortex-A53, used for example in the Raspberry Pi 3, has a CPU erratum that can cause wrong memory accesses. The linker workaround is now applied more consistently on aarch64 targets.</li>
+</ul>
+</li>
+<li><a rel="external" href="https://trifectatech.org/blog/implementing-128-bit-atomics-in-cranelift/">Implementing 128-bit atomics in Cranelift</a>
+<ul>
+<li>Removes a blocker for building the standard library with <code>rustc_codegen_cranelift</code>.</li>
+</ul>
+</li>
+<li><a rel="external" href="https://blog.antoyo.xyz/rustc_codegen_gcc-progress-report-44">Progress Report #44: rustc_codegen_gcc can now bootstrap rustc on Aarch64!</a>
+<ul>
+<li>The GCC backend allows compiling Rust for architectures that LLVM doesn't support.</li>
+</ul>
+</li>
+</ul>
+<h2 id="rust-osdev-projects"><code>rust-osdev</code> Projects</h2>
+<p>In this section, we give an overview of notable changes to the projects hosted under the <a rel="external" href="https://github.com/rust-osdev/about"><code>rust-osdev</code></a> organization.</p>
+<!--
+    Please use the following template:
+
+    ### [`repo_name`](https://github.com/rust-osdev/repo_name)
+    <span class="maintainers">Maintained by [@maintainer_1](https://github.com/maintainer_1)</span>
+
+    The `repo_name` crate ...<<short introduction>>...
+
+    We merged the following changes this month:
+    <<changelog, either in list or text form>>
+-->
+<h3 id="acpi"><a rel="external" href="https://github.com/rust-osdev/acpi"><code>acpi</code></a></h3>
+<p><span class="maintainers">Maintained by <a rel="external" href="https://github.com/IsaacWoods">@IsaacWoods</a></span></p>
+<p>The <code>acpi</code> repository contains crates for parsing the ACPI tables – data structures that the firmware of modern computers uses to relay information about the hardware to the OS.</p>
+<p>This month, we published <a rel="external" href="https://crates.io/crates/acpi/7.0.0-pre2"><code>v7.0.0-pre2</code></a>, a second pre-release of the upcoming <code>v7.0.0</code>. We merged the following changes:</p>
+<ul>
+<li><a rel="external" href="https://github.com/rust-osdev/acpi/pull/370">Add types for parsing DMAR</a>
+<ul>
+<li>The DMAR table describes Intel's VT-d IOMMU hardware.</li>
+</ul>
+</li>
+<li><a rel="external" href="https://github.com/rust-osdev/acpi/pull/374">Add simple docs for DMAR table.</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/acpi/pull/381">Fix SRAT entry layout and SLIT distance lookup</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/acpi/pull/373">Rework GAS accesses to fixed register blocks</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/acpi/pull/377">AML fixes found running laptops' battery methods</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/acpi/pull/375">aml: Fix Divide argument order, and report error in division by zero</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/acpi/pull/376">Release object token around field writes in <code>do_store</code></a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/acpi/pull/379">aml: A store into a buffer keeps the buffer's length</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/acpi/pull/382">Improve CopyObject handling.</a></li>
+</ul>
+<p>Thanks to <a rel="external" href="https://github.com/ogoffart">@ogoffart</a>, <a rel="external" href="https://github.com/martin-hughes">@martin-hughes</a>, <a rel="external" href="https://github.com/gierens">@gierens</a>, <a rel="external" href="https://github.com/lexoliu">@lexoliu</a>, and <a rel="external" href="https://github.com/eternalcomet">@eternalcomet</a> for their contributions!</p>
+<h3 id="x86-64"><a rel="external" href="https://github.com/rust-osdev/x86_64"><code>x86_64</code></a></h3>
+<p><span class="maintainers">Maintained by <a rel="external" href="https://github.com/phil-opp">@phil-opp</a>, <a rel="external" href="https://github.com/orgs/rust-osdev/people/josephlr">@josephlr</a>, and <a rel="external" href="https://github.com/orgs/rust-osdev/people/Freax13">@Freax13</a></span></p>
+<p>The <code>x86_64</code> crate provides various abstractions for <code>x86_64</code> systems, including wrappers for CPU instructions, access to processor-specific registers, and abstraction types for architecture-specific structures such as page tables and descriptor tables.</p>
+<p>We merged the following changes this month, which are not released yet:</p>
+<ul>
+<li><a rel="external" href="https://github.com/rust-osdev/x86_64/pull/630">Add Flexible Return and Event Delivery support</a>
+<ul>
+<li>FRED replaces IDT-based interrupt and exception delivery and the <code>iret</code> instruction on recent Intel CPUs.</li>
+</ul>
+</li>
+<li><a rel="external" href="https://github.com/rust-osdev/x86_64/pull/622">Make ranges jump address space gaps</a>
+<ul>
+<li>Page ranges now skip the gap between the lower and higher half of the address space instead of panicking.</li>
+</ul>
+</li>
+<li><a rel="external" href="https://github.com/rust-osdev/x86_64/pull/628">Don't mark the <code>popfq</code> in <code>rflags::write_raw</code> as <code>preserves_flags</code></a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/x86_64/pull/632">Use <code>set_bit_to</code> alias from bit_field 0.10.4 to avoid name collision warning</a></li>
+</ul>
+<p>Thanks to <a rel="external" href="https://github.com/llp42">@llp42</a> and <a rel="external" href="https://github.com/Amir1453">@Amir1453</a> for their contributions!</p>
+<h3 id="uefi-rs"><a rel="external" href="https://github.com/rust-osdev/uefi-rs"><code>uefi-rs</code></a></h3>
+<p><span class="maintainers">Maintained by <a rel="external" href="https://github.com/nicholasbishop">@nicholasbishop</a> and <a rel="external" href="https://github.com/phip1611">@phip1611</a></span></p>
+<p><code>uefi</code> makes it easy to develop Rust software that leverages safe, convenient,
+and performant abstractions for UEFI functionality.</p>
+<p>This month, we released <code>uefi</code> v0.42.0 and <code>uefi-raw</code> v0.18.0 with the following changes:</p>
+<ul>
+<li><a rel="external" href="https://github.com/rust-osdev/uefi-rs/pull/2160">release: uefi-raw-0.18.0, uefi-0.42.0</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/uefi-rs/pull/2125">Bump MSRV to 1.95 and drop dep on cfg_if</a></li>
+<li>New protocols and APIs:
+<ul>
+<li><a rel="external" href="https://github.com/rust-osdev/uefi-rs/pull/2151">SNP: make SimpleNetwork safer and easier to use</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/uefi-rs/pull/2142">add boot::{un,}install_multiple_protocol_interfaces</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/uefi-rs/pull/2150">panic_handler: report panics via the logger if one is set up</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/uefi-rs/pull/2116">Add EdidOverride protocol</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/uefi-rs/pull/2133">add PciIoProtocol definition</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/uefi-rs/pull/2131">add Tcp6Protocol definition</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/uefi-rs/pull/2134">add SMBIOS, Security, and StatusCode PI protocols</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/uefi-rs/pull/2132">add event group and configuration table GUIDs</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/uefi-rs/pull/2130">move PartitionInfo types from uefi</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/uefi-rs/pull/2122">add CString16::pop</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/uefi-rs/pull/2137">add jiff10 feature for the 1.0.0 release</a></li>
+</ul>
+</li>
+<li>Fixes:
+<ul>
+<li><a rel="external" href="https://github.com/rust-osdev/uefi-rs/pull/2155">fix out-of-bounds read when copying a device path node</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/uefi-rs/pull/2156">ResetSystem may return after ExitBootServices()</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/uefi-rs/pull/2138">fixes from the UEFI 2.11 audit</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/uefi-rs/pull/2143">mem: bump memory map slack from 8 to 32 entries</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/uefi-rs/pull/2136">Fix time zone sign, SNP pointer types, and smaller issues</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/uefi-rs/pull/2118">preserve the leading separator in Path::parent</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/uefi-rs/pull/2157">make fs::Path repr(transparent)</a></li>
+</ul>
+</li>
+<li>Documentation:
+<ul>
+<li><a rel="external" href="https://github.com/rust-osdev/uefi-rs/pull/2152">book: Add debugging how-to</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/uefi-rs/pull/2159">document GOP framebuffer use after ExitBootServices</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/uefi-rs/pull/2154">complete safety docs and replace remaining generic safety comments</a></li>
+<li><a rel="external" href="https://github.com/rust-osdev/uefi-rs/pull/2149">treewide: replace placeholder safety comments with real justifications</a></li>
+</ul>
+</li>
+</ul>
+<!-- Chore PRs: -->
+<!-- - [Temporarily disable clippy::absolute_paths](https://github.com/rust-osdev/uefi-rs/pull/2119) -->
+<!-- - [nix: bump rust toolchain](https://github.com/rust-osdev/uefi-rs/pull/2128) -->
+<!-- - [renovate: Only update in-range deps via lock file maintenance](https://github.com/rust-osdev/uefi-rs/pull/2129) -->
+<!-- - [chore(deps): lock file maintenance](https://github.com/rust-osdev/uefi-rs/pull/2115) -->
+<!-- - [chore(deps): update crate-ci/typos action to v1.52.0](https://github.com/rust-osdev/uefi-rs/pull/2117) -->
+<!-- - [chore(deps): update crate-ci/typos action to v1.52.2](https://github.com/rust-osdev/uefi-rs/pull/2120) -->
+<!-- - [chore(deps): update rust crate clap to v4.6.10](https://github.com/rust-osdev/uefi-rs/pull/2123) -->
+<!-- - [uefi-test-runner: make the SNP test independent of other network tests](https://github.com/rust-osdev/uefi-rs/pull/2146) -->
+<!-- - [xtask, ci: update OVMF to edk2-stable202611 and QEMU, re-enable aarch64 HTTPS test](https://github.com/rust-osdev/uefi-rs/pull/2147) -->
+<!-- - [doc: add AGENTS.md](https://github.com/rust-osdev/uefi-rs/pull/2153) -->
+<!-- - [chore(deps): update crate-ci/typos action to v1.53.0](https://github.com/rust-osdev/uefi-rs/pull/2163) -->
+<!-- - [fix(deps): update rust crate mbrman to 0.7.0](https://github.com/rust-osdev/uefi-rs/pull/2164) -->
+<p>Thanks to <a rel="external" href="https://github.com/dholmesm">@dholmesm</a>, <a rel="external" href="https://github.com/the-shank">@the-shank</a>, <a rel="external" href="https://github.com/RavuAlHemio">@RavuAlHemio</a>, and <a rel="external" href="https://github.com/bfjelds">@bfjelds</a> for their contributions!</p>
+<h3 id="virtio-spec-rs"><a rel="external" href="https://github.com/rust-osdev/virtio-spec-rs"><code>virtio-spec-rs</code></a></h3>
+<p><span class="maintainers">Maintained by <a rel="external" href="https://github.com/mkroening">@mkroening</a></span></p>
+<p>The <code>virtio-spec</code> crate provides definitions from the Virtual I/O Device (VIRTIO) specification.
+This project aims to be unopinionated regarding actual VIRTIO drivers that are implemented on top of this crate.</p>
+<p>We merged the following changes this month:</p>
+<ul>
+<li><a rel="external" href="https://github.com/rust-osdev/virtio-spec-rs/pull/47">feat: Replace allocator-api2 with stable allocator API</a>
+<ul>
+<li>The <code>nightly</code> Cargo feature has been removed.</li>
+</ul>
+</li>
+<li><a rel="external" href="https://github.com/rust-osdev/virtio-spec-rs/pull/48">chore: Release version 0.5.0</a></li>
+</ul>
+<h3 id="ovmf-prebuilt"><a rel="external" href="https://github.com/rust-osdev/ovmf-prebuilt"><code>ovmf-prebuilt</code></a></h3>
+<p><span class="maintainers">Maintained by <a rel="external" href="https://github.com/nicholasbishop">@nicholasbishop</a> and <a rel="external" href="https://github.com/phil-opp">@phil-opp</a></span></p>
+<p>The <code>ovmf-prebuilt</code> project provides pre-built <a rel="external" href="https://github.com/tianocore/edk2">edk2</a> releases to make it easier to set up OVMF. We merged the following changes this month:</p>
+<ul>
+<li><a rel="external" href="https://github.com/rust-osdev/ovmf-prebuilt/pull/374">release: 0.2.10 with edk2-stable202608-r1 and edk2-stable202611-r1</a></li>
+</ul>
+<!-- - [xtask: Pin SWIG below 4.5 for the pylibfdt build](https://github.com/rust-osdev/ovmf-prebuilt/pull/372) -->
+<!-- - [chore(deps): lock file maintenance](https://github.com/rust-osdev/ovmf-prebuilt/pull/359) -->
+<!-- - [chore(deps): lock file maintenance](https://github.com/rust-osdev/ovmf-prebuilt/pull/360) -->
+<!-- - [chore(deps): lock file maintenance](https://github.com/rust-osdev/ovmf-prebuilt/pull/363) -->
+<!-- - [chore(deps): lock file maintenance](https://github.com/rust-osdev/ovmf-prebuilt/pull/364) -->
+<!-- - [chore(deps): lock file maintenance](https://github.com/rust-osdev/ovmf-prebuilt/pull/366) -->
+<!-- - [chore(deps): lock file maintenance](https://github.com/rust-osdev/ovmf-prebuilt/pull/368) -->
+<!-- - [chore(deps): lock file maintenance](https://github.com/rust-osdev/ovmf-prebuilt/pull/369) -->
+<!-- - [chore(deps): lock file maintenance](https://github.com/rust-osdev/ovmf-prebuilt/pull/370) -->
+<!-- - [chore(deps): lock file maintenance](https://github.com/rust-osdev/ovmf-prebuilt/pull/371) -->
+<!-- - [chore(deps): update actions/checkout action to v7](https://github.com/rust-osdev/ovmf-prebuilt/pull/319) -->
+<h2 id="other-projects">Other Projects</h2>
+<p>In this section, we describe updates to Rust OS projects that are not directly related to the <code>rust-osdev</code> organization. Feel free to <a rel="external" href="https://github.com/rust-osdev/homepage/pulls">create a pull request</a> with the updates of your OS project for the next post.</p>
+<!--
+    Please use the following template:
+
+    ### [`owner_name/repo_name`](https://github.com/rust-osdev/owner_name/repo_name)
+    <span class="maintainers">(Section written by [@your_github_name](https://github.com/your_github_name))</span>
+
+    ...<<your project updates>>...
+-->
+<h3 id="phip1611-tar-no-std"><a rel="external" href="https://github.com/phip1611/tar-no-std"><code>phip1611/tar-no-std</code></a></h3>
+<p><span class="maintainers">(Section written by <a rel="external" href="https://github.com/phip1611">@phip1611</a>)</span></p>
+<p><em>Reads Tar archives in <code>no_std</code> environments with zero allocations, for example
+an initial ramdisk in a kernel.</em></p>
+<p><a rel="external" href="https://github.com/phip1611/tar-no-std/releases/tag/v0.6.0"><code>v0.6.0</code></a> makes
+the crate work with many more real-world archives and environments. Archives
+that do not fit into memory can now be read block by block: <code>TarStreamReader</code>
+pulls blocks from a <code>BlockSource</code>, such as a flash device, and
+<code>TarStreamParser</code> processes blocks that are pushed to the caller, for example
+by an interrupt handler or a network stack.</p>
+<p>Archives from GNU tar's default format, busybox, and Python's <code>tarfile</code> now
+work, as GNU long names and PAX <code>path</code> records of up to 256 bytes are applied
+for long or non-ASCII paths. Features that are not supported yet, such as
+sparse files or files larger than 8 GiB, are reported as errors instead of
+returning wrong data. Also, <code>mtime</code> is now parsed as octal, as the Tar format
+requires, instead of as decimal.</p>
+<p>The release has breaking changes, most notably <code>TarArchive</code> implementing
+<code>TryFrom&lt;Box&lt;[u8]&gt;&gt;</code> instead of a panicking <code>From</code>, and
+<code>ArchiveEntry::posix_header</code> borrowing the archive instead of the entry. The
+<a rel="external" href="https://github.com/phip1611/tar-no-std/blob/main/CHANGELOG.md">changelog</a> has
+all details.</p>
+<p>Thanks to <a rel="external" href="https://github.com/AlixANNERAUD">@AlixANNERAUD</a> for their first
+contributions, including the streaming parser!</p>
+<h3 id="theunkn0wnc0de-esp32-os"><a rel="external" href="https://github.com/TheUnkn0wnC0DE/ESP32-OS"><code>TheUnkn0wnC0DE/ESP32-OS</code></a></h3>
+<p><span class="maintainers">(Section written by <a rel="external" href="https://github.com/TheUnkn0wnC0DE">@TheUnkn0wnC0DE</a>)</span></p>
+<p>ESP32-OS is a KolibriOS-compatible OS for the ESP32-P4 (RISC-V) written in Rust on top of ESP-IDF. It reimplements the KolibriOS system functions, so original KolibriOS C programs run unchanged after a recompile. Version 1.0.5 was released this month with Ogg Vorbis playback and an app store that downloads Doom and Quake from the latest GitHub release with a SHA-256 check. The NetSurf browser with QuickJS-ng, a PDF viewer and a touch desktop are included; it installs with a web flasher.</p>
+<p>The project was developed with Claude Code.</p>
+<p><img src="https://raw.githubusercontent.com/TheUnkn0wnC0DE/ESP32-OS/main/docs/press/desktop_start_menu.png" alt="ESP32-OS desktop" /></p>
+<h2 id="join-us">Join Us?</h2>
+<p>Are you interested in Rust-based operating system development? Our <code>rust-osdev</code> organization is always open to new members and new projects. Just let us know if you want to join! A good way to get in touch is our <a rel="external" href="https://rust-osdev.zulipchat.com">Zulip chat</a>.</p>
+]]>
+            </content:encoded>
+        </item>
         <item>
             <title>This Month in Rust OSDev: October 2026</title>
             <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
