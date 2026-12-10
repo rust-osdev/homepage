@@ -86,7 +86,22 @@ In this section, we describe updates to Rust OS projects that are not directly r
     ...<<your project updates>>...
 -->
 
-<span class="gray">No project updates were submitted this month.</span>
+### [`justapps-it/justOS`](https://github.com/justapps-it/justOS)
+<span class="maintainers">(Section written by [@matthias-peterlini](https://github.com/matthias-peterlini))</span>
+
+[justOS](https://justos.dev) is an x86-64 operating system written from scratch in Rust, with no third-party crates (only `core` and `alloc`). It has its own BIOS and UEFI loaders, kernel, file system (JustFS), drivers and desktop, and uses about 60 MiB of RAM after boot. A Linux compatibility layer with a Wayland compositor in the kernel runs Firefox ESR, GTK 3, LibreOffice, GIMP and Blender, and Wine 10 runs Windows programs.
+
+This month justOS went from 0.14 to 0.16:
+
+- Secure Boot through shim and MokManager, with a signed loader and a verified kernel.
+- Intel Wi-Fi (`iwlwifi`, AX200 to AX211).
+- Laptop touchpads (I2C DesignWare, HID over I2C, with gestures).
+- FAT and exFAT read and write, and NTFS read.
+- TCP and UDP loopback.
+- A new UI toolkit across the whole desktop, a new lock screen and split windows.
+- Wine: symbolic links and junctions, and `services.exe` in session 0, which gets AutoCAD as far as its licence service.
+
+[Website](https://justos.dev) · [Repository](https://github.com/justapps-it/justOS) · [Releases](https://github.com/justapps-it/justOS/releases)
 
 
 
