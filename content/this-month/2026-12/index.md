@@ -40,7 +40,8 @@ Please follow this template:
   - (optional) Some additional context
 -->
 
-<span class="gray">No content was submitted for this section this month.</span>
+- [From "It Runs" to Running](https://open-nexus-os.io/blog/from-it-runs-to-running)
+  - In October, the [Open Nexus OS](https://github.com/open-nexus-OS/open-nexus-OS) desktop ran on a small RISC-V board, but it felt like wading through water. This post is about the eight weeks it took to make it smooth.
 
 ## Infrastructure and Tooling
 
@@ -86,7 +87,18 @@ In this section, we describe updates to Rust OS projects that are not directly r
     ...<<your project updates>>...
 -->
 
-<span class="gray">No project updates were submitted this month.</span>
+### [`open-nexus-OS/open-nexus-OS`](https://github.com/open-nexus-OS/open-nexus-OS)
+<span class="maintainers">(Section written by [@jenningschaefer](https://github.com/jenningschaefer))</span>
+
+[Open Nexus OS](https://open-nexus-os.io/) is a microkernel OS for RISC-V, written in Rust.
+
+The big kernel lock is gone! It took about six weeks of giving one part of the kernel after another its own lock, and in early December I could finally delete it. Now all eight cores of my Banana Pi BPI-F3 can be in the kernel at the same time.
+
+The board is also online now, first over Ethernet and then over WiFi. You pick a network in Settings, type the password, and you're connected. And because drivers are normal processes, you can kill the Ethernet driver in the middle of a transfer: it comes back, and the transfer finishes as if nothing had happened.
+
+There's also a first image viewer, with its own PNG and JPEG decoders. That's one of the first steps towards the next big goal: a web browser.
+
+[Website](https://open-nexus-os.io/) · [Repository](https://github.com/open-nexus-OS/open-nexus-OS) · [Changelog](https://github.com/open-nexus-OS/open-nexus-OS/blob/main/CHANGELOG.md)
 
 
 
